@@ -34,3 +34,28 @@ mainline Linux kernels without the /dev/vcio interface.
 ## License
 
 GPL (see module source).
+
+## Sysfs interface
+
+The module exposes cached firmware information through
+read-only attributes under /sys/kernel/rpi_fwinfo/.
+
+| Attribute | Description |
+|---|---|
+| board_revision | Hardware revision in hexadecimal |
+| board_model | Hardware model in hexadecimal |
+| bootloader_version | Full EEPROM bootloader version |
+| bootloader_timestamp | EEPROM build timestamp in Unix seconds |
+| bootloader_config | EEPROM bootloader configuration |
+
+All attributes have permissions 0444 and can be read
+without root privileges.
+
+Firmware information is queried and cached during module
+initialization. Reading attributes does not trigger
+additional firmware mailbox transactions.
+
+Unavailable attributes return ENODATA rather than
+fabricated or default values.
+
+The sysfs interface is removed when the module is unloaded.
