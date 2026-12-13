@@ -1,11 +1,9 @@
 # rpi-fwinfo
 [![License: GPL v2](https://img.shields.io/badge/License-GPL_v2-blue.svg)](LICENSE)[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://u24.gov.ua)
-A native Linux kernel module for retrieving Raspberry Pi
-firmware and EEPROM bootloader information using the
-upstream Raspberry Pi firmware API.
 
-Designed for Fedora Linux and other distributions running
-mainline Linux kernels without the /dev/vcio interface.
+A native Linux kernel module for retrieving Raspberry Pi firmware and EEPROM bootloader information using the upstream Raspberry Pi firmware API.
+
+Designed for Fedora Linux and other distributions running mainline Linux kernels without the /dev/vcio interface.
 
 ## Features
 
