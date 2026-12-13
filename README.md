@@ -59,3 +59,36 @@ Unavailable attributes return ENODATA rather than
 fabricated or default values.
 
 The sysfs interface is removed when the module is unloaded.
+
+## vcgencmd compatibility utility
+
+The bin/vcgencmd utility provides a limited compatibility
+interface for official Raspberry Pi EEPROM management tools.
+
+Supported commands:
+
+- bootloader_version
+- bootloader_config
+- otp_dump (board revision, OTP word 30 only)
+
+The utility requires the rpi_fwinfo kernel module to be
+loaded. It reads cached firmware information through sysfs
+and does not require root privileges.
+
+Unsupported commands return a nonzero exit status.
+
+The utility is not a full replacement for the official
+Raspberry Pi vcgencmd implementation.
+
+## EEPROM updater compatibility
+
+Successfully tested with the official Raspberry Pi
+rpi-eeprom-update and rpi-eeprom-config utilities on
+Fedora Linux 43 (aarch64).
+
+Board identification, EEPROM version detection,
+configuration retrieval and update availability detection
+work without modifications to the upstream EEPROM tools.
+
+Actual EEPROM update using this compatibility layer
+has not yet been validated.

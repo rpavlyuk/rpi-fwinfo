@@ -1,0 +1,96 @@
+
+#!/usr/bin/env bash
+
+#
+# Limited vcgencmd compatibility utility for rpi-fwinfo.
+#
+# Supports read-only commands required by rpi-eeprom tools.
+#
+
+set -euo pipefail
+
+SYSFS_DIR="/sys/kernel/rpi_fwinfo"
+VERSION="0.4.0"
+
+die() {
+    printf 'vcgencmd: %s\n' "$*" >&2
+    exit 1
+}
+
+usage() {
+    cat <<EOF
+rpi-fwinfo vcgencmd compatibility utility ${VERSION}
+
+Usage: vcgencmd <command>
+
+Supported commands:
+    bootloader_version
+    bootloader_config
+    otp_dump             Partial dump (board revision only)
+
+Options:
+    --help
+    --version
+EOF
+}
+
+read_attribute() {
+    local attribute="$1"
+    local path="${SYSFS_DIR}/${attribute}"
+    local value
+
+    [[ -d "$SYSFS_DIR" ]] ||
+        die "rpi_fwinfo sysfs interface unavailable. Is the module loaded?"
+
+    [[ -r "$path" ]] ||
+        die "Attribute '${attribute}' is unavailable or unreadable"
+
+    if ! value=$(cat "$path"); then
+        die "Failed to read attribute '${attribute}'"
+    fi
+
+    [[ -n "$value" ]] ||
+        die "Attribute '${attribute}' returned empty data"
+
+    printf '%s\n' "$value"
+}
+
+[[ $# -eq 1 ]] || {
+    usage >&2
+    exit 1
+}
+
+case "$1" in
+    bootloader_version)
+        read_attribute bootloader_version
+        ;;
+
+    bootloader_config)
+        read_attribute bootloader_config
+        ;;
+
+    otp_dump)
+        revision=$(read_attribute board_revision)
+
+        [[ "$revision" =~ ^[[:xdigit:]]{8}$ ]] ||
+            die "Invalid board revision: ${revision}"
+
+        [[ "$revision" != "00000000" ]] ||
+            die "Board revision is zero"
+
+        printf '30:%s\n' "$revision"
+        ;;
+
+    --version)
+        printf 'rpi-fwinfo vcgencmd compatibility utility %s\n' \
+            "$VERSION"
+        ;;
+
+    --help|-h)
+        usage
+        ;;
+
+    *)
+        die "Unsupported command: $1"
+        ;;
+esac
