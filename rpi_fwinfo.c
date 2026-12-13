@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright (C) 2026 Roman Pavlyuk
+ */
 
 #include <linux/string.h>
 #include <linux/module.h>
