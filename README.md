@@ -1,5 +1,5 @@
 # rpi-fwinfo
-
+[![License: GPL v2](https://img.shields.io/badge/License-GPL_v2-blue.svg)](LICENSE)[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://u24.gov.ua)
 A native Linux kernel module for retrieving Raspberry Pi
 firmware and EEPROM bootloader information using the
 upstream Raspberry Pi firmware API.
@@ -92,3 +92,12 @@ work without modifications to the upstream EEPROM tools.
 
 Actual EEPROM update using this compatibility layer
 has not yet been validated.
+
+## License
+
+Copyright (C) 2026 Roman Pavlyuk
+
+This project is licensed under the GNU General Public
+License version 2 only (GPL-2.0-only).
+
+See the LICENSE file for the full license text.
