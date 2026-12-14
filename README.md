@@ -31,10 +31,6 @@ mainline Linux kernels without the /dev/vcio interface.
 - Fedora Linux 43 (aarch64)
 - Linux kernel 7.3.6-100.fc43.aarch64
 
-## License
-
-GPL (see module source).
-
 ## Sysfs interface
 
 The module exposes cached firmware information through
@@ -82,16 +78,13 @@ Raspberry Pi vcgencmd implementation.
 
 ## EEPROM updater compatibility
 
-Successfully tested with the official Raspberry Pi
-rpi-eeprom-update and rpi-eeprom-config utilities on
-Fedora Linux 43 (aarch64).
+A detailed guide on how to update EEPROM using your running Fedora Linux installation with help of this kernel driver is available [here](RPI4-FIRMWARE.md). Use that method if either [standard tools](https://github.com/raspberrypi/rpi-eeprom) fail to work out of the box or you're not willing to boot under Raspberry PI OS.
 
-Board identification, EEPROM version detection,
-configuration retrieval and update availability detection
-work without modifications to the upstream EEPROM tools.
+Successfully tested with the official Raspberry Pi rpi-eeprom-update and rpi-eeprom-config utilities on Fedora Linux 43 (aarch64).
 
-Actual EEPROM update using this compatibility layer
-has not yet been validated.
+Board identification, EEPROM version detection, configuration retrieval and update availability detection work without modifications to the upstream EEPROM tools.
+
+Actual EEPROM update using this compatibility layer has not yet been validated.
 
 ## License
 
